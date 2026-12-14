@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prototipo Funcional - Bike Orange Go</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div class="phone-frame">
+    <!-- barra superior (RF-07) -->
+    <div class="top-bar" id="topBar">
+      <div>
+        <div class="brand-title" id="brandName">Bike Orange Go</div>
+        <div class="brand-sub">Santiago • Movilidad Interactiva</div>
+      </div>
+      <select class="operator-select" id="operatorSelect" onchange="changeOperator()">
+        <option value="orange">Operador: Bike Orange</option>
+        <option value="andes">Operador: Andes Ride</option>
+        <option value="mapocho">Operador: Mapocho Tour</option>
+      </select>
+    </div>
+
+    <div class="screen-body">
+      <!-- pantalla 1, perfil y rutas  (RF-01, RF-02) -->
+      <div id="sec-rutas" class="section active">
+        <h2>¿Cómo quieres vivir Santiago hoy?</h2>
+        <p class="desc">Selecciona tu perfil para personalizar tus rutas y desafíos en ciclovía.</p>
+
+        <div class="persona-grid">
+          <div class="persona-card selected" id="card-turista" onclick="selectPersona('turista')">
+            <div class="persona-icon">🗺️</div>
+            <div class="persona-name">Soy Turista</div>
+            <div class="persona-tag">Hitos típicos, libre y sin bus</div>
+          </div>
+          <div class="persona-card" id="card-ciudadano" onclick="selectPersona('ciudadano')">
+            <div class="persona-icon">🧭</div>
+            <div class="persona-name">Soy Ciudadano</div>
+            <div class="persona-tag">Rompe la rutina y redescubre</div>
+          </div>
+        </div>
+
+        <div id="routesContainer"></div>
+      </div>
+
+      <!-- pantalla 2, reserva y qr (RF-04) -->
+      <div id="sec-bici" class="section">
+        <h2>Desbloqueo Autónomo QR</h2>
+        <p class="desc">Retira tu bicicleta en el punto seleccionado sin esperar grupos ni guías.</p>
+
+        <div class="route-card">
+          <div class="badge">ESTACIÓN ACTIVA</div>
+          <div class="route-title">Punto Parque Forestal / Bellas Artes</div>
+          <div class="route-meta">🚲 8 bicicletas disponibles • Ciclovía conectada</div>
+          <div class="qr-box">
+            <div class="qr-code"></div>
+            <div id="qrStatus" class="qr-status">
+              Código Bici: #BO-204 (Bloqueada)
+            </div>
+          </div>
+          <button class="btn" id="btnUnlock" onclick="unlockBike()">Escanear y Desbloquear Bicicleta</button>
+        </div>
+      </div>
+
+      <!-- pantalla 3, ruta interactiva, beneficios (RF-03, RF-06) -->
+      <div id="sec-guia" class="section">
+        <h2 id="activeRouteTitle">Circuito Histórico y Cívico</h2>
+        <p class="desc" id="activeRouteSubtitle">Avanza a tu ritmo. Toca cada parada para activar la audioguía y trivia.</p>
+
+        <div id="stopsContainer"></div>
+
+        <div class="alert-sos">
+          <span>🛠️ Asistencia mecánica / vial GPS</span>
+          <button class="btn-sos" onclick="requestAssistance()">Solicitar</button>
+        </div>
+      </div>
+
+      <!-- patantalla 4: recompensas (RF-05) -->
+      <div id="sec-logros" class="section">
+        <h2>Pasaporte Urbano Santiago</h2>
+        <p class="desc">Completa paradas interactivas para desbloquear beneficios en barrios locales.</p>
+
+        <div class="route-card">
+          <div class="badge">PROGRESO ACUMULADO</div>
+          <div class="route-title" id="statsSummary">0 paradas completadas • 0 pts</div>
+          <div class="route-meta">Nivel actual: Explorador en Ruta</div>
+        </div>
+
+        <div class="route-card">
+          <div class="badge">CUPÓN ACTIVO</div>
+          <div class="route-title">20% Dcto. Café de Especialidad Lastarria</div>
+          <div class="route-meta">Válido al completar al menos 2 paradas de cualquier circuito.</div>
+          <button class="btn btn-outline" onclick="redeemCoupon()">Canjear Código en Local</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- barra navegacion inferior -->
+    <div class="bottom-nav">
+      <button class="nav-btn active" onclick="switchTab('rutas', this)"><span class="ico">🚲</span>Rutas</button>
+      <button class="nav-btn" onclick="switchTab('bici', this)"><span class="ico">📱</span>Bici QR</button>
+      <button class="nav-btn" onclick="switchTab('guia', this)"><span class="ico">🎧</span>En Ruta</button>
+      <button class="nav-btn" onclick="switchTab('logros', this)"><span class="ico">🏆</span>Logros</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
